@@ -1,1 +1,192 @@
-<h1>Alibaba Cluster Trace 2017 Analysis</h1>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alibaba Cluster Trace 2017 Resource Analysis</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #fff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 10px; font-size: 2rem; }
+    header p { margin: 0 auto; max-width: 720px; color: #dbeafe; }
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    nav .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--primary); }
+    main {
+      max-width: 980px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      gap: 22px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    .rq-list { padding-left: 20px; margin: 0; }
+    .rq-list li { margin-bottom: 8px; }
+    .placeholder {
+      border: 2px dashed #cbd5e1;
+      background: var(--primary-soft);
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #f9fafb; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-bottom: 36px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Alibaba Cluster Trace 2017 Resource Analysis</h1>
+    <p>Operating Systems Final Project — 探討叢集伺服器 CPU 與記憶體使用率變化、相關性與資源不均衡現象</p>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#overview">Overview</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#cpu-memory">CPU &amp; Memory</a>
+      <a href="#imbalance">Resource Imbalance</a>
+      <a href="#discussion">Discussion &amp; Conclusion</a>
+      <a href="#team">Team</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <h2>1. Overview &amp; Research Questions</h2>
+      <p>本專題使用阿里巴巴叢集追蹤資料集（Alibaba Cluster Trace 2017），以 Python 分析多台機器在不同時間點的資源使用行為，並從作業系統資源管理與排程角度進行詮釋。</p>
+      <ol class="rq-list">
+        <li><strong>CPU 隨機器與時間變化：</strong>How does CPU utilization vary across machines and time?</li>
+        <li><strong>CPU 與記憶體相關性：</strong>Is there a correlation between CPU and memory utilization?</li>
+        <li><strong>跨機器資源均衡性：</strong>Is resource utilization evenly distributed across machines?</li>
+      </ol>
+    </section>
+
+    <section id="methodology">
+      <h2>2. Methodology &amp; Tools</h2>
+      <ul>
+        <li><strong>資料集與前處理：</strong>檢視欄位（Timestamp、Machine ID、CPU 與 Memory 使用率等）、處理缺失值與異常資料（待 12/4 同步 Task 1 細節）。</li>
+        <li><strong>分析與視覺化工具：</strong>Python、pandas、numpy、matplotlib、seaborn。</li>
+        <li><strong>程式碼與專案管理：</strong>整合各組分析腳本至 GitHub Repository，並透過 GitHub Pages 公開展示。</li>
+      </ul>
+    </section>
+
+    <section id="cpu-memory">
+      <h2>3. CPU &amp; Memory Utilization Analysis</h2>
+      <p><strong>CPU 分析（Task 2）：</strong>觀察不同機器的 CPU 使用率隨時間變化、分布情形，以及高／低負載與波動較大的機器。</p>
+      <div class="placeholder">[圖表預留區：CPU Time-Series Plot &amp; CPU Histogram — 待 12/4 填入]</div>
+
+      <p style="margin-top:18px;"><strong>Memory 分析與相關性（Task 3）：</strong>比較不同機器的記憶體使用率，並以散佈圖檢視 CPU 與 Memory 使用率是否存在相關性或不一致情況。</p>
+      <div class="placeholder">[圖表預留區：Memory Usage Chart &amp; CPU vs. Memory Scatter Plot — 待 12/4 填入]</div>
+    </section>
+
+    <section id="imbalance">
+      <h2>4. Resource Imbalance Analysis</h2>
+      <p>定義高、中、低使用率門檻，透過熱力圖與時間變化檢視跨機器資源負載差異，並討論其與作業系統資源分配及排程的關聯。</p>
+      <div class="placeholder">[圖表預留區：Utilization Thresholds Summary &amp; Resource Heatmap — 待 12/4 填入]</div>
+    </section>
+
+    <section id="discussion">
+      <h2>5. Discussion &amp; Conclusion</h2>
+      <div class="placeholder">[內容預留區：OS 理論連結、Resource Management / Scheduling 討論、Limitations 與 Conclusion — 待組員 6 統整後填入]</div>
+    </section>
+
+    <section id="team">
+      <h2>6. Team &amp; Responsibilities</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>組員</th>
+            <th>負責工作</th>
+            <th>報告內容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>@H</td><td>Task 1：Dataset Exploration</td><td>Introduction &amp; Dataset</td></tr>
+          <tr><td>@妍安</td><td>Task 2：CPU Utilization</td><td>CPU Analysis</td></tr>
+          <tr><td>@Janice邱</td><td>Task 3：Memory Utilization</td><td>Memory Analysis</td></tr>
+          <tr><td>@宇妡</td><td>Task 4：Resource Imbalance</td><td>Resource Imbalance</td></tr>
+          <tr><td>@千亞</td><td>Methodology、Website &amp; GitHub</td><td>Methodology &amp; Website</td></tr>
+          <tr><td>@黃瀞萱</td><td>Discussion、Conclusion &amp; PPT</td><td>Discussion &amp; Conclusion</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    Alibaba Cluster Trace 2017 Resource Analysis · Built with GitHub Pages
+  </footer>
+</body>
+</html>
