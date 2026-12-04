@@ -3,190 +3,363 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alibaba Cluster Trace 2017 Resource Analysis</title>
+  <title>Alibaba Cluster Trace 2017 Resource Analysis | OS Final Project</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --sidebar-bg: #0f2424;
+      --sidebar-text: #cbd5d5;
+      --sidebar-active: #ffffff;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --border: #e5e7eb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
     }
-    header {
-      background: linear-gradient(135deg, #0f172a, #1d4ed8);
-      color: #fff;
-      padding: 48px 20px;
-      text-align: center;
-    }
-    header h1 { margin: 0 0 10px; font-size: 2rem; }
-    header p { margin: 0 auto; max-width: 720px; color: #dbeafe; }
-    nav {
+
+    /* Left Sidebar */
+    aside {
+      width: 250px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      padding: 28px 20px;
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      z-index: 10;
-    }
-    nav .nav-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 10px 20px;
+      height: 100vh;
+      overflow-y: auto;
       display: flex;
-      gap: 16px;
-      overflow-x: auto;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    nav a {
+    .brand-title {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .brand-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin: 0 0 24px;
+    }
+    .nav-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    aside nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    aside nav a {
       text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-      white-space: nowrap;
+      color: var(--sidebar-text);
+      font-size: 0.88rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
     }
-    nav a:hover { color: var(--primary); }
+    aside nav a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--sidebar-active);
+    }
+    .sidebar-note {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .sidebar-note strong {
+      display: block;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .sidebar-note a {
+      color: #5eead4;
+      text-decoration: none;
+    }
+
+    /* Main Content */
     main {
-      max-width: 980px;
-      margin: 28px auto 60px;
-      padding: 0 20px;
-      display: grid;
-      gap: 22px;
+      flex: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 44px 48px 80px;
     }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #0f172a;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 600;
+    }
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 760px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+    }
+    .meta-strip span strong {
+      color: #0f172a;
+      margin-right: 6px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 36px;
+      font-size: 0.92rem;
+    }
+    .callout strong {
+      display: block;
+      color: #065f46;
+      margin-bottom: 4px;
+    }
+
     section {
+      padding-top: 32px;
+      margin-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    section h2 {
+      font-size: 1.65rem;
+      margin: 0 0 12px;
+      color: #0f172a;
+    }
+    section h3 {
+      font-size: 1.15rem;
+      margin: 22px 0 8px;
+      color: #0f172a;
+    }
+    p {
+      margin: 0 0 14px;
+      color: #334155;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
-      border-left: 4px solid var(--primary);
-      padding-left: 10px;
-    }
-    .rq-list { padding-left: 20px; margin: 0; }
-    .rq-list li { margin-bottom: 8px; }
-    .placeholder {
-      border: 2px dashed #cbd5e1;
-      background: var(--primary-soft);
-      color: #1e3a8a;
       border-radius: 10px;
-      padding: 20px;
-      text-align: center;
-      margin-top: 12px;
-      font-size: 0.95rem;
+      padding: 18px;
     }
-    table {
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: #0f172a;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .kpi-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .step-badge {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .kv-list {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
-    th, td {
+    .kv-list td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .kv-list td:first-child {
+      font-weight: 600;
+      color: #475569;
+      width: 130px;
+    }
+
+    .figure-box {
+      background: var(--card);
       border: 1px solid var(--border);
-      padding: 10px 12px;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+    .figure-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .figure-id {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .figure-topic {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .figure-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: #0f172a;
+    }
+    .placeholder {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 8px;
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+    .figure-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+    .detail-body strong {
+      display: block;
+      font-size: 1rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .detail-body p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      margin: 14px 0;
+    }
+
+    table.contrib-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+    table.contrib-table th,
+    table.contrib-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
       text-align: left;
     }
-    th { background: #f9fafb; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding-bottom: 36px;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Alibaba Cluster Trace 2017 Resource Analysis</h1>
-    <p>Operating Systems Final Project — Investigating Cluster CPU &amp; Memory Utilization, Correlations, and Resource Imbalance</p>
-  </header>
-
-  <nav>
-    <div class="nav-inner">
-      <a href="#overview">Overview</a>
-      <a href="#methodology">Methodology</a>
-      <a href="#cpu-memory">CPU &amp; Memory</a>
-      <a href="#imbalance">Resource Imbalance</a>
-      <a href="#discussion">Discussion &amp; Conclusion</a>
-      <a href="#team">Team</a>
-    </div>
-  </nav>
-
-  <main>
-    <section id="overview">
-      <h2>1. Overview &amp; Research Questions</h2>
-      <p>This project analyzes the <strong>Alibaba Cluster Trace 2017</strong> dataset using Python to examine server resource usage across multiple machines and timestamps, interpreting the empirical findings through Operating Systems resource management and scheduling principles.</p>
-      <ol class="rq-list">
-        <li><strong>CPU Temporal &amp; Spatial Variation:</strong> How does CPU utilization vary across machines and time?</li>
-        <li><strong>CPU–Memory Correlation:</strong> Is there a correlation between CPU and memory utilization?</li>
-        <li><strong>Cross-Machine Load Balance:</strong> Is resource utilization evenly distributed across machines?</li>
-      </ol>
-    </section>
-
-    <section id="methodology">
-      <h2>2. Methodology &amp; Tools</h2>
-      <ul>
-        <li><strong>Dataset &amp; Preprocessing:</strong> Inspect core fields (Timestamp, Machine ID, CPU utilization, and Memory utilization) and filter missing or anomalous entries (details to be updated with Task 1 results).</li>
-        <li><strong>Analytical &amp; Visualization Tools:</strong> Python, pandas, numpy, matplotlib, and seaborn.</li>
-        <li><strong>Reproducibility &amp; Deployment:</strong> All analysis scripts are organized in a public GitHub repository and published via GitHub Pages.</li>
-      </ul>
-    </section>
-
-    <section id="cpu-memory">
-      <h2>3. CPU &amp; Memory Utilization Analysis</h2>
-      <p><strong>CPU Utilization Analysis (Task 2):</strong> Examines how CPU usage fluctuates over time across machines, analyzes overall distributions, and identifies high-load, low-load, and high-variance hosts.</p>
-      <div class="placeholder">[Chart Placeholder: CPU Time-Series Plot &amp; CPU Histogram — Pending Task 2 Submission]</div>
-
-      <p style="margin-top:18px;"><strong>Memory Utilization &amp; Correlation (Task 3):</strong> Compares memory utilization across hosts and evaluates the correlation or divergence between CPU and memory consumption using scatter plots.</p>
-      <div class="placeholder">[Chart Placeholder: Memory Usage Chart &amp; CPU vs. Memory Scatter Plot — Pending Task 3 Submission]</div>
-    </section>
-
-    <section id="imbalance">
-      <h2>4. Resource Imbalance Analysis</h2>
-      <p>Defines high, medium, and low utilization thresholds, visualizes cross-machine workload disparities via heatmaps, and connects observed imbalances to OS resource allocation and scheduling mechanisms.</p>
-      <div class="placeholder">[Chart Placeholder: Utilization Thresholds Summary &amp; Resource Heatmap — Pending Task 4 Submission]</div>
-    </section>
-
-    <section id="discussion">
-      <h2>5. Discussion &amp; Conclusion</h2>
-      <div class="placeholder">[Content Placeholder: Operating Systems Theory Connection, Resource Management / Scheduling Discussion, Limitations, and Conclusion — Pending Integration]</div>
-    </section>
-
-    <section id="team">
-      <h2>6. Team &amp; Responsibilities</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Member</th>
-            <th>Assigned Task</th>
-            <th>Report Section</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>韓雄麟 (H)</td><td>Task 1: Dataset Exploration</td><td>Introduction &amp; Dataset</td></tr>
-          <tr><td>陳妍安 (Yan-An Chen)</td><td>Task 2: CPU Utilization</td><td>CPU Analysis</td></tr>
-          <tr><td>邱宥臻 (Janice Chiu)</td><td>Task 3: Memory Utilization</td><td>Memory Analysis</td></tr>
-          <tr><td>王宇妡 (Yu-Xin Wang)</td><td>Task 4: Resource Imbalance</td><td>Resource Imbalance</td></tr>
-          <tr><td>洪千亞 (Qian-Ya Hong)</td><td>Methodology, Website &amp; GitHub</td><td>Methodology &amp; Website</td></tr>
-          <tr><td>黃瀞萱 (Jing-Xuan Huang)</td><td>Discussion, Conclusion &amp; PPT</td><td>Discussion &amp; Conclusion</td></tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
-
-  <footer>
-    Alibaba Cluster Trace 2017 Resource Analysis · Built with GitHub Pages
-  </footer>
-</body>
-</html>
+    table.contrib-table th {
