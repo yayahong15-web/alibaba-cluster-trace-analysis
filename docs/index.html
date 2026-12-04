@@ -376,4 +376,339 @@
     @media (max-width: 860px) {
       body { flex-direction: column; }
       aside { width: 100%; height: auto; position: static; }
-      main { padding: 28px 20px 6
+      main { padding: 28px 20px 60px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .detail-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="brand-title">OS Final Project</div>
+      <div class="brand-sub">Alibaba Cluster Trace 2017</div>
+
+      <div class="nav-label">Project Report</div>
+      <nav>
+        <a href="#overview">01 Overview</a>
+        <a href="#research-questions">02 Research Questions</a>
+        <a href="#dataset">03 Dataset</a>
+        <a href="#methodology">04 Methodology</a>
+        <a href="#results">05 Results &amp; Figures</a>
+        <a href="#discussion">06 Discussion</a>
+        <a href="#what-we-learned">07 What We Learned</a>
+        <a href="#conclusion">08 Conclusion</a>
+        <a href="#reproduce">09 Reproduce</a>
+        <a href="#references">10 References &amp; Team</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-note">
+      <strong>Repository &amp; Code</strong>
+      Organized under <code>data/</code>, <code>scripts/</code>, <code>figures/</code>, and <code>docs/</code> on GitHub.<br />
+      <a href="https://github.com/yayahong15-web/alibaba-cluster-trace-analysis" target="_blank">View GitHub Repository</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Operating Systems &bull; Final Project &bull; Cluster Resource Analysis</div>
+      <h1>Understanding cluster workload through <em>resource trace analysis</em></h1>
+      <p class="hero-lead">
+        We examine how CPU and memory utilization vary across 1,310 machines and 144 timestamps in the Alibaba Cluster Trace 2017 dataset, inspect cross-resource relationships, and evaluate workload imbalance through Operating Systems resource management principles.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Dataset</strong> Alibaba Cluster Trace 2017</span>
+        <span><strong>Tools</strong> Python &bull; Pandas &bull; NumPy &bull; Matplotlib &bull; Seaborn</span>
+        <span><strong>Format</strong> Technical Report + Reproducible Code</span>
+      </div>
+      <div class="callout">
+        <strong>Report Status</strong>
+        All five initial analysis figures and summary statistics (187,962 rows across 1,310 machines and 144 timestamps) have been integrated. Final narrative synthesis from Task 6 is being finalized for submission.
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="eyebrow">01 / Background</div>
+      <h2>Introduction</h2>
+      <p>
+        Modern cloud clusters execute thousands of concurrent workloads across shared physical machines. Monitoring CPU and memory utilization over time helps reveal bursty demand, underutilized nodes, and resource contention—providing empirical context for OS scheduling, memory allocation, and load balancing.
+      </p>
+      <p>
+        Empirical trace analysis shows how cluster telemetry behaves across time intervals and machines, while reminding us that raw utilization metrics must be interpreted alongside workload characteristics and sampling intervals.
+      </p>
+    </section>
+
+    <section id="research-questions">
+      <div class="eyebrow">02 / Objectives</div>
+      <h2>Research Questions</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">RQ 01 &bull; Task 2</div>
+          <div class="card-title">CPU Temporal &amp; Spatial Variation</div>
+          <p class="card-desc">How does CPU utilization vary across machines and over time, and which hosts exhibit high load, low load, or strong fluctuations?</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">RQ 02 &bull; Task 3</div>
+          <div class="card-title">CPU–Memory Correlation</div>
+          <p class="card-desc">Is there a correlation between CPU and memory utilization across machines and timestamps, or do workloads saturate one resource independently?</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">RQ 03 &bull; Task 4</div>
+          <div class="card-title">Cross-Machine Load Balance</div>
+          <p class="card-desc">Is resource utilization evenly distributed across machines under defined load thresholds, and what patterns emerge across time?</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dataset">
+      <div class="eyebrow">03 / Data</div>
+      <h2>Dataset and Preparation</h2>
+      <p>
+        We analyze the <strong>Alibaba Cluster Trace 2017</strong> dataset across <strong>187,962</strong> valid machine-timestamp observations covering <strong>1,310 machines</strong> and <strong>144 timestamps</strong> (12 hours at 300-second intervals).
+      </p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="kpi-num">187,962</div>
+          <div class="kpi-label">Valid records (vs. 188,640 balanced)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">1,310</div>
+          <div class="kpi-label">Machines (138–144 obs/machine)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">144 pts</div>
+          <div class="kpi-label">300s intervals (~12 hours)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">678</div>
+          <div class="kpi-label">Missing machine–time pairs</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Data Profile</div>
+          <table class="kv-list">
+            <tr><td>Source</td><td>Alibaba Cluster Trace 2017</td></tr>
+            <tr><td>Key Fields</td><td>Timestamp, Machine ID, CPU Utilization, Memory Utilization</td></tr>
+            <tr><td>Machine CPU Mean</td><td>0.68% – 47.27% (P10–P90: 17.62% – 33.43%, SD: 6.14)</td></tr>
+            <tr><td>Machine Mem Mean</td><td>4.44% – 84.46% (P10–P90: 30.43% – 60.01%, SD: 10.90)</td></tr>
+            <tr><td>Data &amp; Scripts</td><td><code>data/</code> and <code>scripts/</code> in GitHub repository</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">Preprocessing &amp; Stability Notes</div>
+          <p class="card-desc">
+            Out of 188,640 possible machine–time pairs across 1,310 hosts and 144 timestamps, 678 pairs are missing, leaving 187,962 valid observations. Across 185,982 consecutive time-step transitions, CPU utilization changes category <strong>13.62%</strong> of the time, whereas Memory utilization changes category only <strong>6.33%</strong> of the time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <div class="eyebrow">04 / Approach</div>
+      <h2>Methodology</h2>
+      <p>
+        Our workflow progresses from data cleaning and threshold-based categorization to temporal, cross-machine, and correlation analyses, concluding with OS resource management interpretation.
+      </p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="step-badge">1</div>
+          <div class="card-title">Preprocess</div>
+          <p class="card-desc">Validate fields, parse timestamps, and track missing machine–time pairs.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">2</div>
+          <div class="card-title">Categorize &amp; Profile</div>
+          <p class="card-desc">Classify Low (&lt;30%), Medium (30–&lt;70%), and High (&ge;70%) utilization shares and distributions.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">3</div>
+          <div class="card-title">Correlate &amp; Map</div>
+          <p class="card-desc">Compare CPU vs. memory scatter patterns and inspect machine-by-time heatmaps.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">4</div>
+          <div class="card-title">Interpret in OS</div>
+          <p class="card-desc">Connect empirical patterns to scheduling, resource allocation, and imbalance.</p>
+        </div>
+      </div>
+
+      <div class="figure-box">
+        <div class="figure-header">
+          <span class="figure-id">Baseline Classification</span>
+          <span class="figure-topic">Utilization Thresholds</span>
+        </div>
+        <div class="figure-title">Utilization categories across all observations</div>
+        <img src="./figures/01_utilization_categories.png" alt="Utilization categories across all observations" />
+        <p class="figure-caption">
+          Overall share of 187,962 valid observations across Low (&lt;30%), Medium (30–&lt;70%), and High (&ge;70%) tiers: CPU is predominantly Low (62.03%) and Medium (37.94%) with rare High spikes (0.04%), whereas Memory is predominantly Medium (86.94%) with 10.31% Low and 2.76% High.
+        </p>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="eyebrow">05 / Results</div>
+      <h2>Results and Analysis</h2>
+      <p>
+        We organize our visual findings across temporal evolution, between-machine distributions, CPU–memory correlation, and machine-level heatmaps.
+      </p>
+
+      <div class="figure-box">
+        <div class="figure-header">
+          <span class="figure-id">Figure 01 / Task 2</span>
+          <span class="figure-topic">Temporal Evolution</span>
+        </div>
+        <div class="figure-title">Evolution of utilization classes over time (300-second sampling)</div>
+        <img src="./figures/04_category_share_over_time.png" alt="Evolution of utilization classes over time" />
+        <p class="figure-caption">
+          Stacked share of Low, Medium, and High utilization classes over 144 timestamps (~12 hours) at 300-second intervals: CPU shifts toward higher Low-utilization share in later hours and shows a 13.62% consecutive category-change rate, whereas Memory stays heavily Medium with a 6.33% category-change rate.
+        </p>
+      </div>
+
+      <div class="figure-box">
+        <div class="figure-header">
+          <span class="figure-id">Figure 02 / Tasks 2 &amp; 3</span>
+          <span class="figure-topic">Between-Machine Distributions</span>
+        </div>
+        <div class="figure-title">Between-machine variation in mean CPU and memory utilization</div>
+        <img src="./figures/05_between_machine_distributions.png" alt="Between-machine variation for CPU and Memory" />
+        <p class="figure-caption">
+          Across 1,310 machines, per-machine mean CPU ranges from 0.68% to 47.27% (P10–P90: 17.62%–33.43%, SD: 6.14), while per-machine mean Memory spans 4.44% to 84.46% (P10–P90: 30.43%–60.01%, SD: 10.90), indicating wider between-machine dispersion in memory occupancy.
+        </p>
+      </div>
+
+      <div class="figure-box">
+        <div class="figure-header">
+          <span class="figure-id">Figure 03 / Task 3</span>
+          <span class="figure-topic">CPU–Memory Correlation</span>
+        </div>
+        <div class="figure-title">Machine-level CPU and memory utilization scatter plot</div>
+        <img src="./figures/03_machine_mean_cpu_vs_memory.png" alt="Machine-level CPU and memory utilization scatter plot" />
+        <p class="figure-caption">
+          Each point represents one of the 1,310 machines' mean CPU and mean memory utilization, showing a general upward trend alongside notable vertical spread in memory usage at comparable CPU levels.
+        </p>
+      </div>
+
+      <div class="figure-box">
+        <div class="figure-header">
+          <span class="figure-id">Figure 04 / Task 4</span>
+          <span class="figure-topic">Resource Imbalance Heatmap</span>
+        </div>
+        <div class="figure-title">CPU utilization over time across 9 selected machines</div>
+        <img src="./figures/02_cpu_heatmap.png" alt="CPU utilization over time for 9 selected machines" />
+        <p class="figure-caption">
+          Heatmap across 9 selected machines (low: 478, 983, 550; median: 300, 909, 938; high: 679, 676, 811) over 144 intervals, showing persistent host-level differences and transient workload intensity shifts.
+        </p>
+      </div>
+    </section>
+
+    <section id="discussion">
+      <div class="eyebrow">06 / Discussion</div>
+      <h2>Discussion</h2>
+      <div class="detail-row">
+        <div class="detail-label">Asymmetry</div>
+        <div class="detail-body">
+          <strong>Memory Stickiness vs. CPU Bursts</strong>
+          <p>Memory remains largely in the medium band (86.94%) with only 6.33% consecutive category changes, while CPU sits mostly in the low band (62.03%) with 13.62% consecutive category changes—reflecting persistent memory allocation versus more transient CPU activity.</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">OS Scheduling</div>
+        <div class="detail-body">
+          <strong>Multi-Resource Packing &amp; Imbalance</strong>
+          <p>Between-machine dispersion (CPU mean SD 6.14 vs. Memory mean SD 10.90) and host-level heatmap differences illustrate multi-dimensional resource trade-offs where co-locating tasks can saturate memory even when average CPU remains moderate.</p>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Limitations</div>
+        <div class="detail-body">
+          <strong>300-Second Aggregation &amp; Trace Scope</strong>
+          <p>A 300-second sampling interval over 12 hours smooths sub-minute bursts and omits 678 missing machine–time pairs, while raw utilization alone does not distinguish application queue waiting from kernel or hardware bottlenecks. [Final synthesis pending Task 6]</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="what-we-learned">
+      <div class="eyebrow">07 / Takeaways</div>
+      <h2>What We Learned</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-tag">01</div>
+          <div class="card-title">Data cleaning &amp; completeness matter</div>
+          <p class="card-desc">Accounting for missing pairs (678 out of 188,640) and consistent thresholds prevents skewed comparisons across 1,310 machines.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">02</div>
+          <div class="card-title">Single metrics tell only part of the story</div>
+          <p class="card-desc">Comparing CPU and memory distributions, transitions, and scatter plots together prevents misreading single-resource spikes as overall cluster load.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">03</div>
+          <div class="card-title">Metrics map to OS trade-offs</div>
+          <p class="card-desc">Empirical traces make multi-resource scheduling, memory residency, and cross-host imbalance concrete rather than purely abstract.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">04</div>
+          <div class="card-title">Structure supports reproducibility</div>
+          <p class="card-desc">Separating raw/summary data, scripts, figures, and documentation in GitHub makes team collaboration and result verification cleaner.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <div class="eyebrow">08 / Conclusion</div>
+      <h2>Conclusion</h2>
+      <p>
+        Across 187,962 observations from 1,310 machines over 144 300-second intervals in the Alibaba Cluster Trace 2017 dataset, memory exhibits higher baseline occupancy and greater cross-machine spread than CPU, while CPU shows higher consecutive category transition rates (13.62% vs. 6.33%). [Final concluding remarks pending Task 6]
+      </p>
+    </section>
+
+    <section id="reproduce">
+      <div class="eyebrow">09 / Code</div>
+      <h2>Code and Reproducibility</h2>
+      <p>
+        All summary tables (<code>data/</code>), analysis scripts (<code>scripts/</code>), exported figures (<code>figures/</code> and <code>docs/figures/</code>), and report files are maintained in our GitHub repository.
+      </p>
+      <pre>git clone https://github.com/yayahong15-web/alibaba-cluster-trace-analysis.git
+cd alibaba-cluster-trace-analysis
+pip install -r requirements.txt
+# Run team scripts in scripts/ and inspect outputs in data/, figures/, and docs/</pre>
+    </section>
+
+    <section id="references">
+      <div class="eyebrow">10 / References &amp; Team</div>
+      <h2>References and Team Contributions</h2>
+      <ol style="padding-left: 20px; color: #334155; font-size: 0.92rem;">
+        <li>Alibaba Cluster Trace 2017 — Cluster workload and machine utilization dataset.</li>
+        <li>Python Data Stack — <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, and <code>seaborn</code> documentation.</li>
+        <li>GitHub Pages — Static site hosting and version-controlled project repository.</li>
+      </ol>
+
+      <table class="contrib-table">
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Role / Task</th>
+            <th>Primary Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>韓雄麟</td><td>Task 1</td><td>Dataset exploration, cleaning &amp; preparation</td></tr>
+          <tr><td>陳妍安</td><td>Task 2</td><td>CPU utilization temporal &amp; spatial analysis</td></tr>
+          <tr><td>邱宥臻</td><td>Task 3</td><td>Memory utilization &amp; CPU–memory correlation</td></tr>
+          <tr><td>王宇妡</td><td>Task 4</td><td>Resource imbalance thresholds &amp; heatmaps</td></tr>
+          <tr><td>洪千亞</td><td>Task 5</td><td>Methodology, GitHub repository &amp; project website</td></tr>
+          <tr><td>黃瀞萱</td><td>Task 6</td><td>Discussion, conclusion &amp; presentation integration</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>OS Final Project &bull; Alibaba Cluster Trace 2017</span>
+      <span>Built with HTML, CSS &amp; GitHub Pages</span>
+    </footer>
+  </main>
+</body>
+</html>
