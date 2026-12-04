@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -109,7 +109,7 @@
 <body>
   <header>
     <h1>Alibaba Cluster Trace 2017 Resource Analysis</h1>
-    <p>Operating Systems Final Project — 探討叢集伺服器 CPU 與記憶體使用率變化、相關性與資源不均衡現象</p>
+    <p>Operating Systems Final Project — Investigating Cluster CPU &amp; Memory Utilization, Correlations, and Resource Imbalance</p>
   </header>
 
   <nav>
@@ -126,41 +126,41 @@
   <main>
     <section id="overview">
       <h2>1. Overview &amp; Research Questions</h2>
-      <p>本專題使用阿里巴巴叢集追蹤資料集（Alibaba Cluster Trace 2017），以 Python 分析多台機器在不同時間點的資源使用行為，並從作業系統資源管理與排程角度進行詮釋。</p>
+      <p>This project analyzes the <strong>Alibaba Cluster Trace 2017</strong> dataset using Python to examine server resource usage across multiple machines and timestamps, interpreting the empirical findings through Operating Systems resource management and scheduling principles.</p>
       <ol class="rq-list">
-        <li><strong>CPU 隨機器與時間變化：</strong>How does CPU utilization vary across machines and time?</li>
-        <li><strong>CPU 與記憶體相關性：</strong>Is there a correlation between CPU and memory utilization?</li>
-        <li><strong>跨機器資源均衡性：</strong>Is resource utilization evenly distributed across machines?</li>
+        <li><strong>CPU Temporal &amp; Spatial Variation:</strong> How does CPU utilization vary across machines and time?</li>
+        <li><strong>CPU–Memory Correlation:</strong> Is there a correlation between CPU and memory utilization?</li>
+        <li><strong>Cross-Machine Load Balance:</strong> Is resource utilization evenly distributed across machines?</li>
       </ol>
     </section>
 
     <section id="methodology">
       <h2>2. Methodology &amp; Tools</h2>
       <ul>
-        <li><strong>資料集與前處理：</strong>檢視欄位（Timestamp、Machine ID、CPU 與 Memory 使用率等）、處理缺失值與異常資料（待 12/4 同步 Task 1 細節）。</li>
-        <li><strong>分析與視覺化工具：</strong>Python、pandas、numpy、matplotlib、seaborn。</li>
-        <li><strong>程式碼與專案管理：</strong>整合各組分析腳本至 GitHub Repository，並透過 GitHub Pages 公開展示。</li>
+        <li><strong>Dataset &amp; Preprocessing:</strong> Inspect core fields (Timestamp, Machine ID, CPU utilization, and Memory utilization) and filter missing or anomalous entries (details to be updated with Task 1 results).</li>
+        <li><strong>Analytical &amp; Visualization Tools:</strong> Python, pandas, numpy, matplotlib, and seaborn.</li>
+        <li><strong>Reproducibility &amp; Deployment:</strong> All analysis scripts are organized in a public GitHub repository and published via GitHub Pages.</li>
       </ul>
     </section>
 
     <section id="cpu-memory">
       <h2>3. CPU &amp; Memory Utilization Analysis</h2>
-      <p><strong>CPU 分析（Task 2）：</strong>觀察不同機器的 CPU 使用率隨時間變化、分布情形，以及高／低負載與波動較大的機器。</p>
-      <div class="placeholder">[圖表預留區：CPU Time-Series Plot &amp; CPU Histogram — 待 12/4 填入]</div>
+      <p><strong>CPU Utilization Analysis (Task 2):</strong> Examines how CPU usage fluctuates over time across machines, analyzes overall distributions, and identifies high-load, low-load, and high-variance hosts.</p>
+      <div class="placeholder">[Chart Placeholder: CPU Time-Series Plot &amp; CPU Histogram — Pending Task 2 Submission]</div>
 
-      <p style="margin-top:18px;"><strong>Memory 分析與相關性（Task 3）：</strong>比較不同機器的記憶體使用率，並以散佈圖檢視 CPU 與 Memory 使用率是否存在相關性或不一致情況。</p>
-      <div class="placeholder">[圖表預留區：Memory Usage Chart &amp; CPU vs. Memory Scatter Plot — 待 12/4 填入]</div>
+      <p style="margin-top:18px;"><strong>Memory Utilization &amp; Correlation (Task 3):</strong> Compares memory utilization across hosts and evaluates the correlation or divergence between CPU and memory consumption using scatter plots.</p>
+      <div class="placeholder">[Chart Placeholder: Memory Usage Chart &amp; CPU vs. Memory Scatter Plot — Pending Task 3 Submission]</div>
     </section>
 
     <section id="imbalance">
       <h2>4. Resource Imbalance Analysis</h2>
-      <p>定義高、中、低使用率門檻，透過熱力圖與時間變化檢視跨機器資源負載差異，並討論其與作業系統資源分配及排程的關聯。</p>
-      <div class="placeholder">[圖表預留區：Utilization Thresholds Summary &amp; Resource Heatmap — 待 12/4 填入]</div>
+      <p>Defines high, medium, and low utilization thresholds, visualizes cross-machine workload disparities via heatmaps, and connects observed imbalances to OS resource allocation and scheduling mechanisms.</p>
+      <div class="placeholder">[Chart Placeholder: Utilization Thresholds Summary &amp; Resource Heatmap — Pending Task 4 Submission]</div>
     </section>
 
     <section id="discussion">
       <h2>5. Discussion &amp; Conclusion</h2>
-      <div class="placeholder">[內容預留區：OS 理論連結、Resource Management / Scheduling 討論、Limitations 與 Conclusion — 待組員 6 統整後填入]</div>
+      <div class="placeholder">[Content Placeholder: Operating Systems Theory Connection, Resource Management / Scheduling Discussion, Limitations, and Conclusion — Pending Integration]</div>
     </section>
 
     <section id="team">
@@ -168,18 +168,18 @@
       <table>
         <thead>
           <tr>
-            <th>組員</th>
-            <th>負責工作</th>
-            <th>報告內容</th>
+            <th>Member</th>
+            <th>Assigned Task</th>
+            <th>Report Section</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>韓雄麟</td><td>Task 1：Dataset Exploration</td><td>Introduction &amp; Dataset</td></tr>
-          <tr><td>陳妍安</td><td>Task 2：CPU Utilization</td><td>CPU Analysis</td></tr>
-          <tr><td>邱宥臻</td><td>Task 3：Memory Utilization</td><td>Memory Analysis</td></tr>
-          <tr><td>王宇妡</td><td>Task 4：Resource Imbalance</td><td>Resource Imbalance</td></tr>
-          <tr><td>洪千亞</td><td>Methodology、Website &amp; GitHub</td><td>Methodology &amp; Website</td></tr>
-          <tr><td>黃瀞萱</td><td>Discussion、Conclusion &amp; PPT</td><td>Discussion &amp; Conclusion</td></tr>
+          <tr><td>韓雄麟 (H)</td><td>Task 1: Dataset Exploration</td><td>Introduction &amp; Dataset</td></tr>
+          <tr><td>陳妍安 (Yan-An Chen)</td><td>Task 2: CPU Utilization</td><td>CPU Analysis</td></tr>
+          <tr><td>邱宥臻 (Janice Chiu)</td><td>Task 3: Memory Utilization</td><td>Memory Analysis</td></tr>
+          <tr><td>王宇妡 (Yu-Xin Wang)</td><td>Task 4: Resource Imbalance</td><td>Resource Imbalance</td></tr>
+          <tr><td>洪千亞 (Qian-Ya Hong)</td><td>Methodology, Website &amp; GitHub</td><td>Methodology &amp; Website</td></tr>
+          <tr><td>黃瀞萱 (Jing-Xuan Huang)</td><td>Discussion, Conclusion &amp; PPT</td><td>Discussion &amp; Conclusion</td></tr>
         </tbody>
       </table>
     </section>
