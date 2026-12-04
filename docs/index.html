@@ -167,11 +167,6 @@
       margin: 0 0 12px;
       color: #0f172a;
     }
-    section h3 {
-      font-size: 1.15rem;
-      margin: 22px 0 8px;
-      color: #0f172a;
-    }
     p {
       margin: 0 0 14px;
       color: #334155;
@@ -293,20 +288,27 @@
       margin: 0 0 12px;
       color: #0f172a;
     }
-    .placeholder {
-      border: 2px dashed #cbd5e1;
-      background: #f8fafc;
-      color: #475569;
+    .figure-box img {
+      width: 100%;
+      height: auto;
+      display: block;
       border-radius: 8px;
-      padding: 28px 16px;
-      text-align: center;
-      font-size: 0.9rem;
-      margin: 12px 0;
+      border: 1px solid var(--border);
     }
     .figure-caption {
       font-size: 0.88rem;
       color: var(--muted);
       margin: 10px 0 0;
+    }
+    .placeholder {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 8px;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin: 12px 0;
     }
 
     .detail-row {
@@ -363,3 +365,170 @@
       text-align: left;
     }
     table.contrib-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+      main { padding: 28px 20px 60px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .detail-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="brand-title">OS Final Project</div>
+      <div class="brand-sub">Alibaba Cluster Trace 2017</div>
+
+      <div class="nav-label">Project Report</div>
+      <nav>
+        <a href="#overview">01 Overview</a>
+        <a href="#research-questions">02 Research Questions</a>
+        <a href="#dataset">03 Dataset</a>
+        <a href="#methodology">04 Methodology</a>
+        <a href="#results">05 Results &amp; Figures</a>
+        <a href="#discussion">06 Discussion</a>
+        <a href="#what-we-learned">07 What We Learned</a>
+        <a href="#conclusion">08 Conclusion</a>
+        <a href="#reproduce">09 Reproduce</a>
+        <a href="#references">10 References &amp; Team</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-note">
+      <strong>Repository &amp; Code</strong>
+      Organized under <code>data/</code>, <code>scripts/</code>, <code>figures/</code>, and <code>docs/</code> on GitHub.<br />
+      <a href="https://github.com/yayahong15-web/alibaba-cluster-trace-analysis" target="_blank">View GitHub Repository</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Operating Systems &bull; Final Project &bull; Cluster Resource Analysis</div>
+      <h1>Understanding cluster workload through <em>resource trace analysis</em></h1>
+      <p class="hero-lead">
+        We examine how CPU and memory utilization vary across machines and over time in the Alibaba Cluster Trace 2017 dataset, inspect cross-resource relationships, and evaluate workload imbalance through Operating Systems resource management principles.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Dataset</strong> Alibaba Cluster Trace 2017</span>
+        <span><strong>Tools</strong> Python &bull; Pandas &bull; NumPy &bull; Matplotlib &bull; Seaborn</span>
+        <span><strong>Format</strong> Technical Report + Reproducible Code</span>
+      </div>
+      <div class="callout">
+        <strong>Report Status</strong>
+        All five initial analysis figures have been integrated into this report. Remaining quantitative summary metrics and final narrative text from teammates are being finalized for submission.
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="eyebrow">01 / Background</div>
+      <h2>Introduction</h2>
+      <p>
+        Modern cloud clusters execute thousands of concurrent workloads across shared physical machines. Monitoring CPU and memory utilization over time helps reveal bursty demand, underutilized nodes, and resource contention—providing empirical context for OS scheduling, memory allocation, and load balancing.
+      </p>
+      <p>
+        Empirical trace analysis shows how cluster telemetry behaves across time intervals and machines, while reminding us that raw utilization metrics must be interpreted alongside workload characteristics and sampling intervals.
+      </p>
+    </section>
+
+    <section id="research-questions">
+      <div class="eyebrow">02 / Objectives</div>
+      <h2>Research Questions</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">RQ 01 &bull; Task 2</div>
+          <div class="card-title">CPU Temporal &amp; Spatial Variation</div>
+          <p class="card-desc">How does CPU utilization vary across machines and over time, and which hosts exhibit high load, low load, or strong fluctuations?</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">RQ 02 &bull; Task 3</div>
+          <div class="card-title">CPU–Memory Correlation</div>
+          <p class="card-desc">Is there a correlation between CPU and memory utilization across machines and timestamps, or do workloads saturate one resource independently?</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">RQ 03 &bull; Task 4</div>
+          <div class="card-title">Cross-Machine Load Balance</div>
+          <p class="card-desc">Is resource utilization evenly distributed across machines under defined load thresholds, and what patterns emerge across time?</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dataset">
+      <div class="eyebrow">03 / Data</div>
+      <h2>Dataset and Preparation</h2>
+      <p>
+        We analyze the <strong>Alibaba Cluster Trace 2017</strong> dataset, focusing on machine-level resource telemetry across a 12-hour observation window sampled at 300-second intervals.
+      </p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="kpi-num">300 s</div>
+          <div class="kpi-label">Sampling interval</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">12 hrs</div>
+          <div class="kpi-label">Observation window</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">&lt;30% / 30–70% / &ge;70%</div>
+          <div class="kpi-label">Low / Medium / High cutoffs</div>
+        </div>
+        <div class="card">
+          <div class="kpi-num">[TBD]</div>
+          <div class="kpi-label">Exact row/machine count (Task 1)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Data Profile</div>
+          <table class="kv-list">
+            <tr><td>Source</td><td>Alibaba Cluster Trace 2017</td></tr>
+            <tr><td>Key Fields</td><td>Timestamp, Machine ID, CPU Utilization, Memory Utilization</td></tr>
+            <tr><td>Sampling</td><td>300-second time series over ~12 hours</td></tr>
+            <tr><td>Scripts</td><td><code>scripts/</code> in GitHub repository</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">Preprocessing Notes</div>
+          <p class="card-desc">
+            Data cleaning handles missing values, invalid utilization ranges, and timestamp alignment before aggregating machine-level averages and utilization categories. Exact filtering statistics from Task 1 will be appended once finalized.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <div class="eyebrow">04 / Approach</div>
+      <h2>Methodology</h2>
+      <p>
+        Our workflow progresses from data cleaning and category classification to temporal, cross-machine, and correlation analyses, concluding with OS resource management interpretation.
+      </p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="step-badge">1</div>
+          <div class="card-title">Preprocess</div>
+          <p class="card-desc">Validate fields, parse timestamps, and filter invalid or missing records.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">2</div>
+          <div class="card-title">Categorize &amp; Profile</div>
+          <p class="card-desc">Classify Low (&lt;30%), Medium (30–&lt;70%), and High (&ge;70%) utilization shares and distributions.</p>
+        </div>
+        <div class="card">
+          <div class="step-badge">3</div>
+          <div class="
