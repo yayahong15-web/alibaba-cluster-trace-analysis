@@ -1,0 +1,48 @@
+{
+  "rows": 187962,
+  "machines": 1310,
+  "timestamps": 144,
+  "sampling_interval_seconds": 300,
+  "full_observation_count_if_balanced": 188640,
+  "missing_machine_time_pairs": 678,
+  "observation_count_range": [
+    138,
+    144
+  ],
+  "machine_average_cpu_range": [
+    0.6761111103823305,
+    47.2666666732899
+  ],
+  "machine_average_memory_range": [
+    4.437500084107167,
+    84.4615625381475
+  ],
+  "between_machine_cpu_mean_std": 6.1418554093390885,
+  "between_machine_memory_mean_std": 10.896533395589048,
+  "machine_average_cpu_p10_p90": [
+    17.61524651454598,
+    33.428791624440436
+  ],
+  "machine_average_memory_p10_p90": [
+    30.427583312457795,
+    60.00563899411154
+  ],
+  "thresholds": "Low [0,30), medium [30,70), high [70,100]",
+  "selected_heatmap_machines": [
+    478,
+    983,
+    550,
+    300,
+    909,
+    938,
+    679,
+    676,
+    811
+  ],
+  "cpu_util_consecutive_transitions": 185982,
+  "cpu_util_category_changes": 25339,
+  "cpu_util_category_change_pct": 13.624436773451194,
+  "memory_util_consecutive_transitions": 185982,
+  "memory_util_category_changes": 11774,
+  "memory_util_category_change_pct": 6.330720177221451
+}

@@ -1,0 +1,7 @@
+metric,category,count,percentage
+cpu_util,Low (<30%),116589,62.02796309892425
+cpu_util,Medium (30–<70%),71306,37.93639139826135
+cpu_util,High (>=70%),67,0.035645502814398655
+memory_util,Low (<30%),19373,10.306870537661867
+memory_util,Medium (30–<70%),163408,86.936721252168
+memory_util,High (>=70%),5181,2.756408210170141

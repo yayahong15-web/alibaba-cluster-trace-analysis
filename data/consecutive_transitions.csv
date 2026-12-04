@@ -1,0 +1,19 @@
+metric,from,to,count
+cpu_util,Low (<30%),Low (<30%),103011
+cpu_util,Low (<30%),Medium (30–<70%),12045
+cpu_util,Low (<30%),High (>=70%),0
+cpu_util,Medium (30–<70%),Low (<30%),13252
+cpu_util,Medium (30–<70%),Medium (30–<70%),57587
+cpu_util,Medium (30–<70%),High (>=70%),20
+cpu_util,High (>=70%),Low (<30%),5
+cpu_util,High (>=70%),Medium (30–<70%),17
+cpu_util,High (>=70%),High (>=70%),45
+memory_util,Low (<30%),Low (<30%),15863
+memory_util,Low (<30%),Medium (30–<70%),3229
+memory_util,Low (<30%),High (>=70%),0
+memory_util,Medium (30–<70%),Low (<30%),3404
+memory_util,Medium (30–<70%),Medium (30–<70%),155788
+memory_util,Medium (30–<70%),High (>=70%),2528
+memory_util,High (>=70%),Low (<30%),0
+memory_util,High (>=70%),Medium (30–<70%),2613
+memory_util,High (>=70%),High (>=70%),2557
