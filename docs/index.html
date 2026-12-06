@@ -625,11 +625,141 @@
         <div class="detail-label">Limitations</div>
         <div class="detail-body">
           <strong>300-Second Aggregation &amp; Trace Scope</strong>
-          <p>A 300-second sampling interval over 12 hours smooths sub-minute bursts and omits 678 missing machine–time pairs, while raw utilization alone does not distinguish application queue waiting from kernel or hardware bottlenecks. [Final synthesis pending Task 6]</p>
+          <p>A 300-second sampling interval over 12 hours smooths sub-minute bursts and omits 678 missing machine–time pairs, while raw utilization alone does not distinguish application queue waiting from kernel or hardware bottlenecks. Consequently, effective OS-level cluster management requires combining coarse utilization logs with finer-grained kernel telemetry and memory-aware scheduling policies to prevent memory saturation from stranding idle CPU capacity.</p>
         </div>
       </div>
     </section>
+<section id="interactive-lab" style="max-width: 960px; margin: 48px auto; padding: 28px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-family: system-ui, -apple-system, sans-serif;">
+  <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #2563eb; text-transform: uppercase; margin-bottom: 6px;">Interactive Exploration</div>
+  <h2 style="margin: 0 0 8px 0; font-size: 24px; color: #0f172a;">Cluster Workload &amp; OS Scheduling Explorer</h2>
+  <p style="margin: 0 0 24px 0; color: #475569; font-size: 15px;">Interact with empirical workload profiles and simulate multi-resource co-location trade-offs across 1,310 machines.</p>
 
+  <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 24px;">
+    <h3 style="margin: 0 0 12px 0; font-size: 17px; color: #1e293b;">1. Workload Regime &amp; Volatility Switcher</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+      <button type="button" onclick="selectRegime('baseline', this)" class="os-regime-btn" style="padding: 8px 14px; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #ffffff; cursor: pointer; font-weight: 600; font-size: 13px;">Cluster Baseline</button>
+      <button type="button" onclick="selectRegime('cpu_burst', this)" class="os-regime-btn" style="padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; font-weight: 600; font-size: 13px;">CPU Burst Volatility</button>
+      <button type="button" onclick="selectRegime('mem_sticky', this)" class="os-regime-btn" style="padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; font-weight: 600; font-size: 13px;">Memory Stickiness</button>
+      <button type="button" onclick="selectRegime('imbalance', this)" class="os-regime-btn" style="padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; font-weight: 600; font-size: 13px;">Cross-Host Imbalance</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px;">
+      <div style="padding: 12px; background: #f1f5f9; border-radius: 8px;">
+        <div style="font-size: 12px; color: #64748b;">Primary Metric</div>
+        <div id="regime-metric" style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 4px;">187,962 Valid Pairs</div>
+      </div>
+      <div style="padding: 12px; background: #f1f5f9; border-radius: 8px;">
+        <div style="font-size: 12px; color: #64748b;">Dominant Pattern</div>
+        <div id="regime-pattern" style="font-size: 18px; font-weight: 700; color: #2563eb; margin-top: 4px;">r = 0.778 Coupling</div>
+      </div>
+    </div>
+    <p id="regime-desc" style="margin: 0; font-size: 14px; color: #334155; line-height: 1.6;">Across 1,310 servers over 12 hours, CPU and memory exhibit strong positive correlation (r = 0.778), though their temporal persistence and cross-machine dispersion differ significantly.</p>
+  </div>
+
+  <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px;">
+    <h3 style="margin: 0 0 6px 0; font-size: 17px; color: #1e293b;">2. OS Multi-Resource Packing &amp; Fragmentation Simulator</h3>
+    <p style="margin: 0 0 16px 0; font-size: 13px; color: #64748b;">Adjust host CPU and Memory allocation sliders to observe when memory saturation strands idle CPU capacity.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 16px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">
+          <span>Host CPU Allocation</span>
+          <span id="cpu-val-label">35%</span>
+        </div>
+        <input type="range" id="cpu-sim-slider" min="5" max="100" value="35" oninput="updatePackingSim()" style="width: 100%; cursor: pointer;">
+        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; margin-top: 8px; overflow: hidden;">
+          <div id="cpu-sim-bar" style="width: 35%; height: 100%; background: #3b82f6; transition: width 0.2s;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">
+          <span>Host Memory Allocation</span>
+          <span id="mem-val-label">65%</span>
+        </div>
+        <input type="range" id="mem-sim-slider" min="5" max="100" value="65" oninput="updatePackingSim()" style="width: 100%; cursor: pointer;">
+        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; margin-top: 8px; overflow: hidden;">
+          <div id="mem-sim-bar" style="width: 65%; height: 100%; background: #0ea5e9; transition: width 0.2s;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sim-status-box" style="padding: 12px 16px; border-radius: 8px; background: #eff6ff; border-left: 4px solid #2563eb; font-size: 14px; color: #1e3a8a;">
+      <strong>Scheduling State — Typical Medium-Memory Regime:</strong> Matches the 86.94% medium-memory cluster baseline. Host can still accept lightweight CPU-bound tasks.
+    </div>
+  </div>
+</section>
+
+<script>
+function selectRegime(key, btn) {
+  const data = {
+    baseline: {
+      metric: "187,962 Valid Pairs",
+      pattern: "r = 0.778 Coupling",
+      desc: "Across 1,310 servers over 12 hours, CPU and memory exhibit strong positive correlation (r = 0.778), though their temporal persistence and cross-machine dispersion differ significantly."
+    },
+    cpu_burst: {
+      metric: "13.62% Transition Rate",
+      pattern: "62.03% in Low Band",
+      desc: "CPU sits mostly in the low utilization band (62.03%) but switches categories more than twice as frequently as memory (13.62%), reflecting preemptive time-multiplexed scheduling."
+    },
+    mem_sticky: {
+      metric: "86.94% in Medium Band",
+      pattern: "6.33% Transition Rate",
+      desc: "Memory exhibits strong residency (86.94% medium band, 6.33% transition rate) because allocated pages remain occupied until process termination."
+    },
+    imbalance: {
+      metric: "Mem SD 10.90 vs CPU 6.14",
+      pattern: "Bin-Packing Skew",
+      desc: "Higher between-machine standard deviation in memory (10.90 vs. 6.14) indicates that co-locating tasks can exhaust host RAM while leaving CPU cores underutilized."
+    }
+  };
+  document.getElementById("regime-metric").textContent = data[key].metric;
+  document.getElementById("regime-pattern").textContent = data[key].pattern;
+  document.getElementById("regime-desc").textContent = data[key].desc;
+
+  document.querySelectorAll(".os-regime-btn").forEach(function(b) {
+    b.style.background = "#ffffff";
+    b.style.color = "#334155";
+    b.style.borderColor = "#cbd5e1";
+  });
+  btn.style.background = "#2563eb";
+  btn.style.color = "#ffffff";
+  btn.style.borderColor = "#2563eb";
+}
+
+function updatePackingSim() {
+  const cpu = parseInt(document.getElementById("cpu-sim-slider").value, 10);
+  const mem = parseInt(document.getElementById("mem-sim-slider").value, 10);
+  document.getElementById("cpu-val-label").textContent = cpu + "%";
+  document.getElementById("mem-val-label").textContent = mem + "%";
+  document.getElementById("cpu-sim-bar").style.width = cpu + "%";
+  document.getElementById("mem-sim-bar").style.width = mem + "%";
+
+  const box = document.getElementById("sim-status-box");
+  if (mem >= 85 && cpu < 50) {
+    box.style.background = "#fef2f2";
+    box.style.borderLeftColor = "#dc2626";
+    box.style.color = "#991b1b";
+    box.innerHTML = "<strong>Multi-Resource Fragmentation Alert:</strong> Memory is saturated (" + mem + "%), blocking new task placement and stranding " + (100 - cpu) + "% of idle CPU capacity.";
+  } else if (cpu >= 85 && mem >= 85) {
+    box.style.background = "#fffbeb";
+    box.style.borderLeftColor = "#d97706";
+    box.style.color = "#92400e";
+    box.innerHTML = "<strong>Dual-Resource Saturation:</strong> Both CPU (" + cpu + "%) and Memory (" + mem + "%) exceed safe thresholds. Trigger dynamic workload migration.";
+  } else if (cpu >= 80 && mem < 50) {
+    box.style.background = "#f0fdf4";
+    box.style.borderLeftColor = "#16a34a";
+    box.style.color = "#166534";
+    box.innerHTML = "<strong>CPU-Bound Execution:</strong> High compute load (" + cpu + "%) with ample free RAM (" + (100 - mem) + "%). Suitable for pairing with memory-heavy workloads.";
+  } else {
+    box.style.background = "#eff6ff";
+    box.style.borderLeftColor = "#2563eb";
+    box.style.color = "#1e3a8a";
+    box.innerHTML = "<strong>Balanced Allocation Regime:</strong> Host operates within nominal bounds (CPU " + cpu + "%, Memory " + mem + "%), supporting efficient bin-packing.";
+  }
+}
+</script>
     <section id="what-we-learned">
       <div class="eyebrow">07 / Takeaways</div>
       <h2>What We Learned</h2>
@@ -661,7 +791,7 @@
       <div class="eyebrow">08 / Conclusion</div>
       <h2>Conclusion</h2>
       <p>
-        Across 187,962 observations from 1,310 machines over 144 300-second intervals in the Alibaba Cluster Trace 2017 dataset, memory exhibits higher baseline occupancy and greater cross-machine spread than CPU, while CPU shows higher consecutive category transition rates (13.62% vs. 6.33%). [Final concluding remarks pending Task 6]
+        Across 187,962 observations from 1,310 machines over 144 300-second intervals in the Alibaba Cluster Trace 2017 dataset, memory exhibits higher baseline occupancy and greater cross-machine spread than CPU, while CPU shows higher consecutive category transition rates (13.62% vs. 6.33%). Furthermore, the strong positive coupling between CPU and memory demands, alongside persistent cross-machine imbalance, highlights that single-resource load balancing is insufficient. Adopting memory-aware task co-location and dynamic workload migration is essential to reduce multi-resource fragmentation and improve overall cluster efficiency.
       </p>
     </section>
 
